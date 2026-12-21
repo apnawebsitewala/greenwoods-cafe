@@ -195,6 +195,18 @@ button:active{transform:scale(.96)}
 .addbtn:active::after,.cat:active::after,.go:active::after,.wa:active::after,.bulk:active::after,.dashbtn:active::after{transform:translateX(360%) skewX(-18deg)}
 .bigbtn::after{animation:shineSweep 4.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ---------- GREENWOODS LEAF PREMIUM DECOR ---------- */
+.app{background:radial-gradient(circle at 88% -5%,rgba(46,84,58,.12),transparent 42%),radial-gradient(circle at -12% 32%,rgba(185,138,62,.09),transparent 38%),linear-gradient(180deg,#f8f7ee,#eef3e6)}
+.hero{height:210px}
+.hero h1{font-size:35px}
+.leaf-decor{position:absolute;pointer-events:none;z-index:1}
+.leaf-decor svg{display:block;width:100%;height:100%}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+.sway1{animation:sway 6s ease-in-out infinite}
+.sway2{animation:sway 7.5s ease-in-out infinite;animation-delay:.8s}
+.sway3{animation:sway 8.5s ease-in-out infinite;animation-delay:1.6s}
+.leafline{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0 2px}
+.leafline span{height:1px;width:76px;background:var(--gold2);display:block}
 </style>
 </head>
 <body>
@@ -206,6 +218,9 @@ button:active{transform:scale(.96)}
       <div class="rowhead"><span class="eyebrow">Table QR Order</span><span class="tag">Live Demo</span></div>
       <div class="hero">
         <img src="https://images.unsplash.com/photo-1466978913421-501180b1ec04?auto=format&fit=crop&w=900&q=80" alt="The Greenwoods Cafe" onerror="this.remove()">
+        <div class="leaf-decor" style="top:-16px;right:-12px;width:150px;height:150px;transform:rotate(38deg)"><svg class="sway1" viewBox="0 0 24 24" fill="rgba(148,196,140,.38)"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 15 9 20 4" stroke="rgba(225,242,214,.65)" stroke-width="1" fill="none"/></svg></div>
+        <div class="leaf-decor" style="top:30px;right:78px;width:72px;height:72px;transform:rotate(-24deg)"><svg class="sway2" viewBox="0 0 24 24" fill="rgba(220,189,130,.42)"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg></div>
+        <div class="leaf-decor" style="bottom:-14px;left:-10px;width:96px;height:96px;transform:rotate(160deg)"><svg class="sway3" viewBox="0 0 24 24" fill="rgba(148,196,140,.3)"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 15 9 20 4" stroke="rgba(225,242,214,.5)" stroke-width="1" fill="none"/></svg></div>
         <div class="hero-inner">
           <span class="tablechip"><i></i>TABLE <span class="tblnum">07</span> · QR SCANNED</span>
           <h1>Greenwoods <span>Cafe</span></h1>
@@ -213,7 +228,8 @@ button:active{transform:scale(.96)}
           <div class="stats"><span><b>★ 4.8</b> Google rating</span><span><b>1,240+</b> reviews</span><span>Open till 11 PM</span></div>
         </div>
       </div>
-      <div style="margin-top:14px;background:#faf1dd;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:12px;font-weight:700;color:#6b5426;line-height:1.55;text-align:center">Order karne ke liye: <b>1.</b> ADD KARO dabao &nbsp;→&nbsp; <b>2.</b> Neeche <b>View Order</b> dabao &nbsp;→&nbsp; <b>3.</b> Place Order</div>
+      <div class="leafline"><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="#2e7d46"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg><span></span></div>
+      <div style="margin-top:8px;background:#faf1dd;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:12px;font-weight:700;color:#6b5426;line-height:1.55;text-align:center">Order karne ke liye: <b>1.</b> ADD KARO dabao &nbsp;→&nbsp; <b>2.</b> Neeche <b>View Order</b> dabao &nbsp;→&nbsp; <b>3.</b> Place Order</div>
       <div class="cats" id="catRow" style="margin-top:14px">
         <button class="cat on" data-cat="all">All</button>
         <button class="cat" data-cat="coffee">Coffee</button>
@@ -229,6 +245,8 @@ button:active{transform:scale(.96)}
     <section class="screen" id="screen-stamp">
       <span class="eyebrow">Loyalty Stamp Card</span>
       <div class="stampcard">
+        <div class="leaf-decor" style="bottom:-16px;right:-8px;width:110px;height:110px;transform:rotate(-28deg);z-index:0"><svg class="sway2" viewBox="0 0 24 24" fill="rgba(236,211,160,.14)"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg></div>
+        <div class="leaf-decor" style="top:-14px;left:-8px;width:70px;height:70px;transform:rotate(140deg);z-index:0"><svg class="sway1" viewBox="0 0 24 24" fill="rgba(148,196,140,.22)"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg></div>
         <div class="member">Greenwoods Gold Member</div>
         <h2 id="memberName">Aarav <em>Mehta</em></h2>
         <div class="stamps" id="stampRow">
@@ -359,7 +377,7 @@ function renderMenu(animate){
  $('menuList').innerHTML=list.map(function(m,idx){
   var q=cart[m.id]||0;
   var ctrl=q===0?'<button class="addbtn" data-add="'+m.id+'">ADD KARO +</button>':'<div class="stepper"><button class="minus" data-dec="'+m.id+'">−</button><span>'+q+'</span><button data-inc="'+m.id+'">+</button></div>';
-  return '<div class="item'+(animate?' anim':'')+'"'+(animate?' style="animation-delay:'+(idx*70)+'ms"':'')+'><div class="thumb">'+m.ch+'<img src="'+m.img+'" alt="" loading="lazy" onerror="this.remove()"></div><div class="item-body"><h4>'+m.name+'</h4><div class="desc">'+m.desc+'</div><div class="meta"><b>★ '+m.rating+'</b> · '+m.time+'</div><div class="item-bottom"><div class="price">'+inr(m.price)+' <small>+ taxes</small></div>'+ctrl+'</div></div></div>';
+  return '<div class="item'+(animate?' anim':'')+'"'+(animate?' style="animation-delay:'+(idx*70)+'ms"':'')+'><div class="thumb">'+m.ch+'<img src="'+m.img+'" alt="" loading="lazy" onerror="this.remove()"></div><div class="item-body"><h4>'+m.name+'</h4><div class="desc">'+m.desc+'</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="#2e7d46" style="vertical-align:-1px"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg> <b>★ '+m.rating+'</b> · '+m.time+'</div><div class="item-bottom"><div class="price">'+inr(m.price)+' <small>+ taxes</small></div>'+ctrl+'</div></div></div>';
  }).join('');
 }
 function updateCartBar(){
