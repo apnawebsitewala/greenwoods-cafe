@@ -207,6 +207,20 @@ button:active{transform:scale(.96)}
 .sway3{animation:sway 8.5s ease-in-out infinite;animation-delay:1.6s}
 .leafline{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0 2px}
 .leafline span{height:1px;width:76px;background:var(--gold2);display:block}
+/* ---------- GREENWOODS MENU PREMIUM ---------- */
+#screen-order .sectionhead{border-bottom:1px solid rgba(185,138,62,.4);padding-bottom:10px}
+#screen-order .sectionhead h3{font-size:26px}
+.item{position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff,#f2f6ea);border:1px solid rgba(46,84,58,.3);box-shadow:0 16px 34px rgba(28,58,38,.13),inset 0 1px 0 #fff;align-items:stretch}
+.item::after{content:'';position:absolute;right:-14px;bottom:-18px;width:104px;height:104px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 4C10 4 4 10 4 20c10 0 16-6 16-16z' fill='%232e7d46' fill-opacity='0.09'/></svg>") no-repeat center/contain;pointer-events:none;z-index:0}
+.item .thumb{width:92px;height:auto;min-height:108px;border:2px solid rgba(220,189,130,.7);box-shadow:0 8px 18px rgba(28,58,38,.22);z-index:1}
+.item-body{position:relative;z-index:1}
+.item h4{font-size:18px;color:#17301f}
+.item .desc{font-size:12px}
+.price{color:#1c3a26;font-size:20px}
+.addbtn{background:linear-gradient(135deg,rgba(52,112,66,.95),rgba(28,58,38,.93));color:var(--creamgold);text-shadow:none;border-color:rgba(236,211,160,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px rgba(28,58,38,.35)}
+.stepper button{background:linear-gradient(135deg,rgba(52,112,66,.95),rgba(28,58,38,.93));color:var(--creamgold)}
+.cat.on{background:linear-gradient(135deg,#2e6b3e,#1c3a26);color:var(--creamgold);border-color:rgba(220,189,130,.55)}
+.badge{position:absolute;top:12px;right:12px;background:linear-gradient(120deg,#dcbd82,#b98a3e);color:#241a08;font-size:9px;font-weight:800;letter-spacing:.1em;padding:6px 10px;border-radius:999px;text-transform:uppercase;box-shadow:0 6px 14px rgba(185,138,62,.4);z-index:2}
 </style>
 </head>
 <body>
@@ -237,7 +251,7 @@ button:active{transform:scale(.96)}
         <button class="cat" data-cat="sandwich">Sandwiches</button>
         <button class="cat" data-cat="dessert">Desserts</button>
       </div>
-      <div class="sectionhead"><h3>Today's <em>Menu</em></h3><span id="menuCount"></span></div>
+      <div class="sectionhead"><h3>Greenwoods <em>Special Menu</em></h3><span id="menuCount"></span></div>
       <div id="menuList"></div>
       <p class="muted" style="font-size:11.5px;text-align:center;margin-top:12px;line-height:1.65">QR scan kiya → table auto-select ho gaya.<br>Order place karo, stamp apne-aap milega.</p>
     </section>
@@ -377,7 +391,7 @@ function renderMenu(animate){
  $('menuList').innerHTML=list.map(function(m,idx){
   var q=cart[m.id]||0;
   var ctrl=q===0?'<button class="addbtn" data-add="'+m.id+'">ADD KARO +</button>':'<div class="stepper"><button class="minus" data-dec="'+m.id+'">−</button><span>'+q+'</span><button data-inc="'+m.id+'">+</button></div>';
-  return '<div class="item'+(animate?' anim':'')+'"'+(animate?' style="animation-delay:'+(idx*70)+'ms"':'')+'><div class="thumb">'+m.ch+'<img src="'+m.img+'" alt="" loading="lazy" onerror="this.remove()"></div><div class="item-body"><h4>'+m.name+'</h4><div class="desc">'+m.desc+'</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="#2e7d46" style="vertical-align:-1px"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg> <b>★ '+m.rating+'</b> · '+m.time+'</div><div class="item-bottom"><div class="price">'+inr(m.price)+' <small>+ taxes</small></div>'+ctrl+'</div></div></div>';
+  return '<div class="item'+(animate?' anim':'')+'"'+(animate?' style="animation-delay:'+(idx*70)+'ms"':'')+'><div class="thumb">'+m.ch+'<img src="'+m.img+'" alt="" loading="lazy" onerror="this.remove()"></div>'+(m.id===1?'<span class="badge">★ Pride of Greenwoods</span>':'')+'<div class="item-body"><h4>'+m.name+'</h4><div class="desc">'+m.desc+'</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="#2e7d46" style="vertical-align:-1px"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/></svg> <b>★ '+m.rating+'</b> · '+m.time+'</div><div class="item-bottom"><div class="price">'+inr(m.price)+' <small>+ taxes</small></div>'+ctrl+'</div></div></div>';
  }).join('');
 }
 function updateCartBar(){
