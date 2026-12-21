@@ -221,6 +221,30 @@ button:active{transform:scale(.96)}
 .stepper button{background:linear-gradient(135deg,rgba(52,112,66,.95),rgba(28,58,38,.93));color:var(--creamgold)}
 .cat.on{background:linear-gradient(135deg,#2e6b3e,#1c3a26);color:var(--creamgold);border-color:rgba(220,189,130,.55)}
 .badge{position:absolute;top:12px;right:12px;background:linear-gradient(120deg,#dcbd82,#b98a3e);color:#241a08;font-size:9px;font-weight:800;letter-spacing:.1em;padding:6px 10px;border-radius:999px;text-transform:uppercase;box-shadow:0 6px 14px rgba(185,138,62,.4);z-index:2}
+
+/* ---------- GREENWOODS UNIFIED THEME ---------- */
+:root{
+  --ink:#16281B; --muted:#5F7261; --muted2:#93A58F;
+  --gold:#A8842A; --gold2:#C9A227; --goldlight:#E3C877; --creamgold:#F0DDA6;
+  --line:rgba(46,92,58,.28); --card:#FFFFFF;
+  --espresso:#0E2A1B; --espresso2:#17402A;
+}
+body{background:radial-gradient(900px 500px at 15% -10%,rgba(201,162,39,.18),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(30,77,51,.16),transparent 60%),#DCE8D4}
+.app{background:radial-gradient(circle at 88% -5%,rgba(30,77,51,.14),transparent 42%),radial-gradient(circle at -12% 32%,rgba(201,162,39,.10),transparent 38%),linear-gradient(180deg,#FBF8EF,#EEF3E4);box-shadow:0 0 60px rgba(14,42,27,.25)}
+.panel,.kpi,.ordercard{background:linear-gradient(150deg,#FFFFFF,#F4F7EC);border-color:rgba(46,92,58,.24)}
+nav{background:linear-gradient(140deg,rgba(20,48,32,.93),rgba(14,42,27,.9));border-color:rgba(227,200,119,.42)}
+.cartbar{background:linear-gradient(140deg,rgba(20,48,32,.93),rgba(14,42,27,.9))}
+.eyebrow{color:#8A6D1F}
+.title em{color:#A8842A}
+.stampcard{border-color:rgba(227,200,119,.55);background:radial-gradient(400px 210px at 88% -24%,rgba(240,221,166,.4),transparent 62%),linear-gradient(155deg,#1B4530,#0B1F13 72%)}
+.leaf-decor{position:absolute;pointer-events:none;z-index:1}
+.leaf-decor svg{display:block;width:100%;height:100%}
+@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+.sway1{animation:sway 6s ease-in-out infinite}
+.sway2{animation:sway 7.5s ease-in-out infinite;animation-delay:.8s}
+.sway3{animation:sway 8.5s ease-in-out infinite;animation-delay:1.6s}
+.leafline{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0 2px}
+.leafline span{height:1px;width:76px;background:var(--gold2);display:block}
 </style>
 </head>
 <body>
